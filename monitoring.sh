@@ -22,3 +22,9 @@ disk_usage() {
     echo "Disk Usage:"
     df -h | grep -E '^/dev/'
 }
+
+network_io() {
+    echo "Network I/O (bytes received/transmitted):"
+    awk 'NR>2 {print $1 ": RX=" $2 " TX=" $10}' /proc/net/dev | column -t
+}
+
