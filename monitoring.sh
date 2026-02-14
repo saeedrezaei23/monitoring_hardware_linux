@@ -18,3 +18,7 @@ memory_usage() {
     free -h | awk 'NR==1{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6} NR==2{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6}'
 }
 
+disk_usage() {
+    echo "Disk Usage:"
+    df -h | grep -E '^/dev/'
+}
