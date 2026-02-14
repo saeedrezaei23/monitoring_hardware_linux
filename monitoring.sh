@@ -38,3 +38,7 @@ temperature() {
 }
 
 
+top_processes() {
+    echo "Top 5 Processes by CPU%:"
+    ps -eo pid,comm,%cpu --sort=-%cpu | head -6
+}
