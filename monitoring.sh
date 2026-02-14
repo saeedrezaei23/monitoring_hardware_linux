@@ -28,3 +28,13 @@ network_io() {
     awk 'NR>2 {print $1 ": RX=" $2 " TX=" $10}' /proc/net/dev | column -t
 }
 
+temperature() {
+    if command -v sensors &> /dev/null; then
+        echo "Temperatures:"
+        sensors | grep -E 'Core|temp' | head -5
+    else
+        echo "Temperature: lm-sensors not installed"
+    fi
+}
+
+
