@@ -59,3 +59,15 @@ monitor() {
     echo "========================================="
 }
 
+if [ -n "$1" ] && [ "$1" -gt 0 ] 2>/dev/null; then
+    INTERVAL=$1
+    echo "Monitoring every $INTERVAL seconds. Press Ctrl+C to stop."
+    while true; do
+        TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
+        monitor
+        echo ""
+        sleep $INTERVAL
+    done
+else
+    monitor
+fi
