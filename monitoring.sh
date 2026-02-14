@@ -13,3 +13,8 @@ cpu_load() {
     echo "CPU Load (1/5/15 min): $load"
 }
 
+memory_usage() {
+    echo "Memory Usage:"
+    free -h | awk 'NR==1{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6} NR==2{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6}'
+}
+
