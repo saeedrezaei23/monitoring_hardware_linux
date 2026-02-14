@@ -42,3 +42,20 @@ top_processes() {
     echo "Top 5 Processes by CPU%:"
     ps -eo pid,comm,%cpu --sort=-%cpu | head -6
 }
+
+monitor() {
+    print_header
+    cpu_load
+    echo ""
+    memory_usage
+    echo ""
+    disk_usage
+    echo ""
+    network_io
+    echo ""
+    temperature
+    echo ""
+    top_processes
+    echo "========================================="
+}
+
